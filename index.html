@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>番茄鐘🍅🕐 - 完全免費、無廣告、零打擾</title>
+    <title>沙沙番茄鐘🍅🕐 - 完全免費、無廣告、零打擾</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Google Fonts Noto Sans TC 與 Inter -->
@@ -735,6 +735,24 @@
                     completeSession();
                 }
             }, 1000);
+        }
+
+        /**
+         * 暫停倒數計時器
+         */
+        function pauseCountdown() {
+            isRunning = false;
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            // 停止沙漏細沙流動視覺
+            sandStreamLine.classList.add('opacity-0');
+            sandStreamLine.classList.remove('sand-stream-active');
+
+            // 儲存最新統計並更新介面狀態
+            saveDailyStats();
+            updateControlsVisibility();
+            updateStatsUI();
         }
 
         /**
